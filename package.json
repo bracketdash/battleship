@@ -1,0 +1,11 @@
+{
+  "name": "battleship",
+  "private": true,
+  "description": "Where to fire next in Battleship: the odds on every square of your opponent's waters.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0"
+  }
+}

@@ -1,0 +1,270 @@
+/* Battleship Helper: only what's particular to this app.
+   The frame, controls and colors come from Playset (playset.css). */
+
+.lead {
+  margin-bottom: var(--ps-space-3);
+}
+
+/* ---------- the opponent's waters ---------- */
+
+.sea-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.sea {
+  --cell: 29px;
+  --gap: 2px;
+  background: var(--ps-surface-2);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius-lg);
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 16px repeat(10, var(--cell));
+  grid-template-rows: 16px repeat(10, var(--cell));
+  padding: 6px 8px 8px 6px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.coord {
+  align-self: center;
+  color: var(--ps-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--ps-weight-medium);
+  justify-self: center;
+  line-height: 1;
+}
+
+.cell {
+  --heat: 0;
+  align-items: center;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line-strong);
+  border-radius: 4px;
+  box-shadow: none;
+  display: flex;
+  font-size: 10px;
+  height: var(--cell);
+  justify-content: center;
+  min-height: 0;
+  padding: 0;
+  position: relative;
+  touch-action: manipulation;
+  transition: background-color var(--ps-ease), border-color var(--ps-ease), box-shadow var(--ps-ease);
+  width: var(--cell);
+}
+
+.cell:hover {
+  background: var(--ps-surface-2);
+}
+
+/* How likely a ship is, when the odds are shown: amber, strongest on the likeliest squares. */
+.cell.heat {
+  background: color-mix(in srgb, var(--ps-warning) calc(var(--heat) * 45%), var(--ps-surface));
+}
+
+.cell .odds {
+  color: var(--ps-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--ps-weight-medium);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+/* A miss: a small gray peg in open water. */
+.cell.miss {
+  background: var(--ps-surface-2);
+  border-color: var(--ps-line);
+}
+
+.cell.miss .mark {
+  background: var(--ps-faint);
+  border-radius: 50%;
+  height: 7px;
+  width: 7px;
+}
+
+/* A hit: a red peg. Sunk: the whole ship turns red. */
+.cell.hit {
+  background: var(--ps-danger-soft);
+  border-color: var(--ps-danger);
+}
+
+.cell.hit .mark {
+  background: var(--ps-danger);
+  border-radius: 50%;
+  height: 13px;
+  width: 13px;
+}
+
+.cell.sunk {
+  background: var(--ps-danger);
+}
+
+.cell.sunk .mark {
+  background: var(--ps-on-color);
+  height: 7px;
+  opacity: 0.85;
+  width: 7px;
+}
+
+/* The square to fire at next, and the one the buttons apply to. */
+.cell.suggested {
+  background: var(--ps-accent-soft);
+  border-color: var(--ps-accent);
+}
+
+.cell.aimed {
+  box-shadow: 0 0 0 2px var(--ps-accent);
+  z-index: 1;
+}
+
+.cell.suggested .odds,
+.cell.aimed .odds {
+  color: var(--ps-accent-ink);
+}
+
+.hint {
+  margin: var(--ps-space-3) 0 0;
+  text-align: center;
+}
+
+/* ---------- the advice ---------- */
+
+.advice {
+  margin-top: var(--ps-space-5);
+}
+
+.advice .why {
+  color: var(--ps-text);
+  margin: 0;
+  min-height: 2.8em;
+}
+
+.advice.busy .ps-answer {
+  color: var(--ps-muted);
+}
+
+.advice.trouble {
+  background: var(--ps-danger-soft);
+}
+
+.advice.trouble .ps-answer {
+  color: var(--ps-danger);
+}
+
+.report {
+  border-top: 1px solid color-mix(in srgb, var(--ps-accent) 20%, transparent);
+  margin-top: var(--ps-space-3);
+  padding-top: var(--ps-space-3);
+}
+
+.report[hidden] {
+  display: none;
+}
+
+.ask {
+  color: var(--ps-muted);
+  font-size: var(--ps-text-sm);
+  margin: 0 0 var(--ps-space-2);
+}
+
+.results,
+.ships-to-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+}
+
+.results > button:not(.ps-btn--quiet) {
+  flex: 1 1 0;
+}
+
+.which {
+  margin-top: var(--ps-space-3);
+}
+
+.ships-to-pick > button {
+  gap: 8px;
+}
+
+/* A ship drawn as a row of squares. */
+.size {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.size > i {
+  background: currentColor;
+  border-radius: 1px;
+  height: 8px;
+  opacity: 0.55;
+  width: 8px;
+}
+
+/* ---------- their fleet ---------- */
+
+.fleet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 var(--ps-space-4);
+  padding: 0;
+}
+
+.fleet > li {
+  align-items: center;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius-round);
+  color: var(--ps-ink);
+  display: inline-flex;
+  font-size: var(--ps-text-sm);
+  font-weight: var(--ps-weight-medium);
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+}
+
+.fleet .size {
+  color: var(--ps-muted);
+}
+
+.fleet > li.sunk {
+  background: var(--ps-surface-2);
+  border-color: transparent;
+  color: var(--ps-faint);
+}
+
+.fleet > li.sunk .name {
+  text-decoration: line-through;
+}
+
+.fleet > li.sunk .size {
+  color: var(--ps-danger);
+}
+
+/* ---------- rules and tools ---------- */
+
+.fleets > button {
+  font-size: var(--ps-text-sm);
+}
+
+.ps-options {
+  margin-top: var(--ps-space-3);
+}
+
+.tools {
+  display: flex;
+  gap: var(--ps-space-2);
+  justify-content: center;
+  margin: var(--ps-space-4) 0 var(--ps-space-5);
+}
+
+/* Larger screens: the advice sits beside the board, so it starts at the top of its pane. */
+@media (min-width: 960px) {
+  .ps-pane > .advice { margin-top: 0; }
+}

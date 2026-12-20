@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Battleship Helper</title>
+    <meta name="description" content="Where to fire next in Battleship: the odds on every square of your opponent's waters." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <h1>Battleship Helper</h1>
+        <div class="ps-header__tools">
+          <ps-help>
+            <h2>How to play Battleship</h2>
+            <p>Battleship is a guessing game for two players. Each of you hides a fleet of ships, and you take turns firing shots to find and sink the other's.</p>
+            <h3>The board</h3>
+            <p>Each player has a 10 × 10 grid of squares, named by a letter and a number, like B7. Ships lie in a straight line across or down, never at a slant, and never on top of each other. Two fleets are common:</p>
+            <ul>
+              <li><b>Classic</b>: a Carrier (5 squares), a Battleship (4), a Cruiser (3), a Submarine (3) and a Destroyer (2). Ships may touch.</li>
+              <li><b>Sea battle</b>: ten ships, one of 4 squares, two of 3, three of 2 and four of 1. Ships may not touch, not even at the corners.</li>
+            </ul>
+            <h3>How a turn works</h3>
+            <ol>
+              <li>Call out a square on your opponent's grid.</li>
+              <li>They answer <b>miss</b> if it's open water, <b>hit</b> if it strikes a ship, or <b>sunk</b> if that hit was the ship's last square.</li>
+              <li>Mark the result so you don't fire there again.</li>
+            </ol>
+            <h3>The goal</h3>
+            <p>The first player to sink the whole enemy fleet wins.</p>
+            <h3>Tips</h3>
+            <ul>
+              <li>While hunting, fire in a checkerboard pattern. A ship two or more squares long can't hide between your shots.</li>
+              <li>After a hit, try the squares next to it, then follow the line once you find a second hit.</li>
+              <li>In sea battle, once a ship sinks, every square around it must be empty.</li>
+            </ul>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes">
+        <div class="ps-pane">
+          <p class="ps-lead lead">Fire where the ring is, then tell the helper what you hit.</p>
+          <div class="sea-wrap">
+            <div class="sea" id="sea" role="grid" aria-label="Your opponent's waters"></div>
+          </div>
+          <p class="ps-hint hint" id="hint">Tap any square to aim there instead, or to fix one you've marked.</p>
+        </div>
+
+        <div class="ps-pane">
+          <section class="ps-panel ps-panel--advice advice" id="advice" aria-live="polite">
+            <p class="ps-answer" id="answer"></p>
+            <p class="why" id="why"></p>
+            <div class="report" id="report">
+              <p class="ask" id="ask"></p>
+              <div class="results" id="results">
+                <button type="button" data-result="miss">Miss</button>
+                <button type="button" data-result="hit">Hit</button>
+                <button type="button" data-result="sunk">Sunk</button>
+                <button type="button" data-result="clear" class="ps-btn--quiet" hidden>Clear</button>
+              </div>
+              <div class="which" id="which" hidden>
+                <p class="ask">Which ship sank?</p>
+                <div class="ships-to-pick" id="ships-to-pick"></div>
+              </div>
+            </div>
+          </section>
+
+          <h2 class="ps-label">Their fleet</h2>
+          <ul class="fleet" id="fleet"></ul>
+
+          <div class="ps-segmented ps-segmented--block fleets" id="fleets" role="radiogroup" aria-label="Fleet">
+            <button type="button" role="radio" data-fleet="classic">Classic, 5 ships</button>
+            <button type="button" role="radio" data-fleet="seabattle">Sea battle, 10 ships</button>
+          </div>
+          <div class="ps-options">
+            <label>Ships may touch <span class="ps-switch"><input type="checkbox" id="touch" /></span></label>
+            <label>Show the odds on every square <span class="ps-switch"><input type="checkbox" id="show-odds" /></span></label>
+          </div>
+          <div class="tools">
+            <button type="button" id="undo">Undo</button>
+            <button type="button" id="new-game">New game</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
