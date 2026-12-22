@@ -77,7 +77,6 @@
         el.type = "button";
         el.className = "cell";
         el.dataset.cell = cell;
-        el.setAttribute("role", "gridcell");
         el.tabIndex = -1;
         el.innerHTML = '<span class="mark"></span><span class="odds"></span>';
         seaEl.appendChild(el);
@@ -188,8 +187,9 @@
     const p = percent(a.odds[a.best]);
     const loose = a.hitsAfloat.length;
     if (loose) {
-      const hits = loose === 1 ? "a ship that's still afloat" : "ships that are still afloat";
-      return `${p}% chance of a hit. You've hit ${hits}: finish ${loose === 1 ? "it" : "them"} off before hunting for more.`;
+      // Several hits may all be on one ship, so count the hits, not the ships.
+      if (loose > 1) return `${p}% chance of a hit. You have ${loose} hits that haven't sunk anything yet: follow them up before hunting for more.`;
+      return `${p}% chance of a hit. You've hit a ship that's still afloat: finish it off before hunting for more.`;
     }
     const left = a.afloat.map((i) => B.FLEETS[game.fleet].ships[i].size);
     const smallest = Math.min(...left);
@@ -235,7 +235,7 @@
     if (result === "sunk") {
       const choices = B.sinkChoices(game, aim);
       if (choices.length === 1) return change(B.mark(game, aim, choices[0]));
-      if (!choices.length) return;
+      if (!choices.length) return render(); // no ship fits, but the target may have moved
       choosing = !choosing;
       return render();
     }
@@ -253,7 +253,7 @@
 
   seaEl.addEventListener("keydown", (e) => {
     const el = e.target.closest(".cell");
-    if (!el) return;
+    if (!el || e.ctrlKey || e.metaKey || e.altKey) return; // Ctrl+S isn't "sunk"
     const cell = Number(el.dataset.cell);
     const next = Playset.grid.arrow(cell, e.key, B.SIZE); // stops at the edge
     if (next >= 0) {
@@ -263,6 +263,7 @@
     }
     const keys = { m: "miss", h: "hit", s: "sunk" };
     if (keys[e.key.toLowerCase()]) {
+      if (cell !== target()) choosing = false; // "Which ship sank?" was about another square
       selected = cell;
       report(keys[e.key.toLowerCase()]);
       e.preventDefault();
