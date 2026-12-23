@@ -126,11 +126,6 @@
   color: var(--ps-accent-ink);
 }
 
-.hint {
-  margin: var(--ps-space-3) 0 0;
-  text-align: center;
-}
-
 /* ---------- the advice ---------- */
 
 .advice {
@@ -255,13 +250,6 @@
 
 .ps-options {
   margin-top: var(--ps-space-3);
-}
-
-.tools {
-  display: flex;
-  gap: var(--ps-space-2);
-  justify-content: center;
-  margin: var(--ps-space-4) 0 var(--ps-space-5);
 }
 
 /* Larger screens: the advice sits beside the board, so it starts at the top of its pane. */

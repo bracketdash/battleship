@@ -6,7 +6,7 @@
     <title>Battleship Helper</title>
     <meta name="description" content="Where to fire next in Battleship: the odds on every square of your opponent's waters." />
     <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@^1.3/playset.css" />
     <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
     <link rel="stylesheet" href="styles.css" />
     <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
@@ -53,7 +53,7 @@
           <div class="sea-wrap">
             <div class="sea" id="sea" role="group" aria-label="Your opponent's waters"></div>
           </div>
-          <p class="ps-hint hint" id="hint">Tap any square to aim there instead, or to fix one you've marked.</p>
+          <p class="ps-hint ps-hint--board" id="hint">Tap any square to aim there instead, or to fix one you've marked.</p>
         </div>
 
         <div class="ps-pane">
@@ -86,7 +86,7 @@
             <label>Ships may touch <span class="ps-switch"><input type="checkbox" id="touch" /></span></label>
             <label>Show the odds on every square <span class="ps-switch"><input type="checkbox" id="show-odds" /></span></label>
           </div>
-          <div class="tools">
+          <div class="ps-row">
             <button type="button" id="undo">Undo</button>
             <button type="button" id="new-game">New game</button>
           </div>
@@ -107,8 +107,8 @@
         </footer>
       </div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@^1.3/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@^1.3/plugins/utils/playset-utils.js"></script>
     <script src="engine.js"></script>
     <script src="app.js"></script>
   </body>
