@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const B = window.Battleship;
-  const STORAGE_KEY = "battleshiphelper";
+  const STORAGE_KEY = "battleship";
   const HISTORY_LIMIT = 200;
 
   const $ = (id) => document.getElementById(id);
